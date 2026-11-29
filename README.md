@@ -23,12 +23,13 @@ python -m pytest tests/e2e -v
 预期输出（实测，完整日志见 `docs/checks/pytest-e2e.log`）：
 
 ```
-tests/e2e/test_control_detection.py .                                    [ 20%]
-tests/e2e/test_flow1_plan.py .                                           [ 40%]
-tests/e2e/test_flow2_copy.py .                                           [ 60%]
-tests/e2e/test_flow3_minutes.py .                                        [ 80%]
+tests/e2e/test_control_detection.py .                                    [ 16%]
+tests/e2e/test_control_egress_block.py .                                 [ 33%]
+tests/e2e/test_flow1_plan.py .                                           [ 50%]
+tests/e2e/test_flow2_copy.py .                                           [ 66%]
+tests/e2e/test_flow3_minutes.py .                                        [ 83%]
 tests/e2e/test_flow4_zero_egress.py .                                    [100%]
-======================== 5 passed, 1 warning in 15.38s ========================
+======================== 6 passed, 1 warning in 15.79s ========================
 ```
 
 ## 二、运行机制（无需 Docker 也能跑测试）
@@ -58,7 +59,7 @@ ops_assist/        运营辅助服务（生成/复核/生效、脱敏、出站�
 gateway/           模型网关（唯一可访问模型厂商的组件，记录自身出站）
 review_queue/      复核队列桩（S5-GW 依赖的接口桩）
 mock_vendor/       记录全部请求的 mock 模型厂商
-tests/e2e/         4 组 E2E 用例 + 1 个反向对照
+tests/e2e/         4 组 E2E 用例 + 2 个反向对照（脱敏灵敏度 / 出站白名单执行）
 tests/conftest.py  真实子进程栈 + 进程内 ASGI 夹具
 docs/checks/       结果矩阵、AC 状态日志、pytest 真实输出
 .github/workflows/ CI
@@ -80,3 +81,8 @@ docs/checks/       结果矩阵、AC 状态日志、pytest 真实输出
   `POST /v1/chat`（网关）与 `POST /api/review/enqueue`（队列），后续替换为真实 S5-GW 时保持这两个契约即可。
 - 全部测试数据为虚构，不含任何真实个人信息或企业信息。
 
+## 七、可复现性与出站强制点说明
+
+- 全部用例自包含、可离线复现：`git clone` 后 `pip install -r requirements.txt && python -m pytest tests/e2e -v` 即可，测试所需服务全部由夹具在本机拉起，持久层用 SQLite，不依赖任何外部网络或账号。
+- 出站白名单的强制点在**运营服务内部**的 `EgressClient`，与测试如何调用服务无关：测试用进程内 ASGI 只是省去再起一个端口，所有 `generation` 调用仍然经过 `EgressClient` 才会到达网关。
+- 两条反向对照证明断言有灵敏度：`test_control_detection.py` 证明未脱敏时 PII 会被 grep 命中；`test_control_egress_block.py` 证明未知主机与 `/send` 路径确实被 `EgressClient` 拒绝并写拦截日志。

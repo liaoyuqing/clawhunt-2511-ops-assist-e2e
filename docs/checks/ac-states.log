@@ -7,3 +7,5 @@ AC=AC3 | item=confidential-paragraph-in-vendor-record | expected=not found | act
 AC=AC3 | item=draft-restores-phone-and-email | expected=present in internal draft | actual=present | evidence=tests/e2e/test_flow3_minutes.py
 AC=AC3 | item=reverse-control-detection | expected=raw PII detected when not redacted | actual=detected | evidence=tests/e2e/test_control_detection.py
 
+AC=AC4 | item=egress-allowlist-enforced | expected=unknown host and send path refused with block log | actual=both refused; block log has host_not_allowed and send_endpoint_forbidden | evidence=tests/e2e/test_control_egress_block.py
+AC=AC1 | item=offline-clean-clone-run | expected=clone + pip install + pytest exits 0 without external services | actual=PASS (all processes local, SQLite) | evidence=docs/checks/pytest-e2e.log
