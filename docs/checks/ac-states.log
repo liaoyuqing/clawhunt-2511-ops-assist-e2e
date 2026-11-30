@@ -1,6 +1,6 @@
-AC=AC1 | item=one-command-run | expected=python -m pytest tests/e2e -v exits 0 | actual=5 passed, exit 0 | evidence=docs/checks/pytest-e2e.log
+AC=AC1 | item=one-command-run | expected=bash scripts/e2e-stack.sh brings the compose stack up and runs the suite, exit 0 | actual=see docs/checks/compose/run-summary.txt (pytest exit code + PostgreSQL/Redis version lines) | evidence=docs/checks/compose/
 AC=AC2 | item=result-matrix-4-groups | expected=4 groups all PASS | actual=flow1 PASS; flow2 PASS; flow3 PASS; flow4 PASS | evidence=docs/checks/result-matrix.md
-AC=AC2 | item=total-tests | expected=>=4 passed | actual=5 passed (4 flows + 1 reverse control) | evidence=docs/checks/pytest-e2e.log
+AC=AC2 | item=total-tests | expected=>=4 passed | actual=6 passed (4 flows + 2 reverse controls) | evidence=docs/checks/pytest-e2e.log
 AC=AC3 | item=raw-phone-in-vendor-record | expected=not found | actual=not found (placeholder token present instead) | evidence=tests/e2e/test_flow3_minutes.py
 AC=AC3 | item=raw-email-in-vendor-record | expected=not found | actual=not found (placeholder token present instead) | evidence=tests/e2e/test_flow3_minutes.py
 AC=AC3 | item=confidential-paragraph-in-vendor-record | expected=not found | actual=not found (segment replaced by confidential token) | evidence=tests/e2e/test_flow3_minutes.py

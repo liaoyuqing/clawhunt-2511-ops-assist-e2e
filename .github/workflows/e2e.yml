@@ -5,7 +5,10 @@ on:
   pull_request:
 
 jobs:
-  e2e:
+  # Real stack: docker compose brings up PostgreSQL 16, Redis, the model
+  # gateway, the review queue and the recording mock vendor, and the suite runs
+  # against that stack -- this is the acceptance path.
+  e2e-compose:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,11 +17,30 @@ jobs:
           python-version: "3.11"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Run end-to-end suite
+      - name: Bring up the stack and run the suite against it
+        run: bash scripts/e2e-stack.sh
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-compose-evidence
+          path: docs/checks/compose/
+
+  # Offline self-check: in-process ASGI plus child processes, SQLite. Kept
+  # because it needs no Docker, but it is not acceptance evidence.
+  e2e-offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run the suite without Docker (offline self-check)
         run: python -m pytest tests/e2e -v --disable-warnings | tee docs/checks/pytest-e2e.log
       - name: Upload evidence
         uses: actions/upload-artifact@v4
         with:
-          name: e2e-evidence
+          name: e2e-offline-evidence
           path: docs/checks/
-

@@ -104,7 +104,10 @@ def ops_client(stack):
     from fastapi.testclient import TestClient
     from ops_assist.main import create_app
 
-    os.environ["DATABASE_URL"] = "sqlite:///" + str(Path(stack["workdir"]) / "ops.db")
+    # A real database URL wins (PostgreSQL 16 in the compose / CI path); with no
+    # DATABASE_URL the run falls back to a throwaway SQLite file and is an
+    # offline self-check, not acceptance evidence.
+    os.environ["DATABASE_URL"] = os.environ.get("DATABASE_URL") or ("sqlite:///" + str(Path(stack["workdir"]) / "ops.db"))
     os.environ["GATEWAY_BASE_URL"] = stack["gateway_url"]
     os.environ["REVIEW_QUEUE_BASE_URL"] = stack["queue_url"]
     os.environ["OPS_EGRESS_ACCESS_LOG"] = stack["ops_egress_access"]
