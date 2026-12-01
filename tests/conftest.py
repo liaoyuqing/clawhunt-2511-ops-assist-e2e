@@ -15,6 +15,13 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+# COMPOSE_MODE=1 means the docker compose stack is already up (see
+# scripts/e2e-stack.sh): the ops service runs as its own container and the
+# model vendor / gateway / review queue are containers on the compose network.
+# In that mode the suite talks to the real container over HTTP and reads the
+# evidence logs from the host-side ./data mount instead of spawning processes.
+COMPOSE_MODE = os.environ.get("COMPOSE_MODE") == "1"
+
 
 def _free_port() -> int:
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -40,6 +47,20 @@ def _wait_health(url: str, timeout: float = 30.0) -> None:
 
 @pytest.fixture(scope="session")
 def stack(tmp_path_factory):
+    if COMPOSE_MODE:
+        data = os.environ["COMPOSE_DATA_DIR"]
+        yield {
+            "workdir": Path(data),
+            "gateway_url": os.environ.get("COMPOSE_GATEWAY_URL", "http://gateway:8100"),
+            "queue_url": os.environ.get("COMPOSE_QUEUE_URL", "http://review-queue:8102"),
+            "vendor_record": str(Path(data) / "mock_vendor_requests.jsonl"),
+            "gateway_log": str(Path(data) / "gateway_egress.jsonl"),
+            "queue_log": str(Path(data) / "review_queue.jsonl"),
+            "ops_egress_access": str(Path(data) / "ops_egress_access.jsonl"),
+            "ops_egress_block": str(Path(data) / "ops_egress_block.log"),
+        }
+        return
+
     workdir = tmp_path_factory.mktemp("e2e-runtime")
     vendor_port = _free_port()
     gateway_port = _free_port()
@@ -101,6 +122,12 @@ def stack(tmp_path_factory):
 
 @pytest.fixture(scope="session")
 def ops_client(stack):
+    if COMPOSE_MODE:
+        base = os.environ["OPS_BASE_URL"]
+        with httpx.Client(base_url=base, timeout=30.0) as client:
+            yield client
+        return
+
     from fastapi.testclient import TestClient
     from ops_assist.main import create_app
 
@@ -123,4 +150,3 @@ def ops_client(stack):
 @pytest.fixture(scope="session")
 def runtime(stack):
     return stack
-
