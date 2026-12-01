@@ -1,6 +1,6 @@
 # 用例 × 结果矩阵
 
-命令：真栈 `bash scripts/e2e-stack.sh`。本表数字来自 GitHub Actions 的 `e2e-compose` job（ubuntu-latest，真实 docker 29.4.2），run id 46589436148；产物见 `docs/checks/compose/`，完整日志 `docs/checks/compose/pytest-e2e-compose.log`。
+命令：真栈 `bash scripts/e2e-stack.sh`。本表数字来自 GitHub Actions 的 `e2e-compose` job（ubuntu-latest，真实 docker 29.4.2），run id 46592092091；产物见 `docs/checks/compose/`，完整日志 `docs/checks/compose/pytest-e2e-compose.log`。
 
 | 组 | 用例文件 | 用例 | 关键断言 | 结果 |
 | --- | --- | --- | --- | --- |
@@ -14,11 +14,11 @@
 
 汇总：**10 passed / 0 failed**，退出码 0（4 组主用例 + 2 条反向对照 + 4 条后端证据用例）。
 
-真栈真实运行（GitHub Actions，ubuntu-latest + docker 29.4.2，run 46589436148）：
+真栈真实运行（GitHub Actions，ubuntu-latest + docker 29.4.2，run 46592092091）：
 
 - 容器：6 个服务各为独立容器且 running/healthy（`docs/checks/compose/containers.txt`）。
 - 版本：容器内读出 `PostgreSQL 16.16 ...` 与 `Redis server v=7.4.12 ...`（`postgres-version.txt` / `redis-version.txt`）。
-- 用例：`pytest-e2e-compose.log` 首行 `BACKEND=PostgreSQL 16.16 ...`，末行 `10 passed, 1 warning in 1.06s`。
+- 用例：`pytest-e2e-compose.log` 首行 `BACKEND=PostgreSQL 16.16 ...`，末行 `10 passed, 1 warning in 1.19s`。
 - 出站：`egress-summary.txt` 中 ops-assist 访问 requests=15（仅 `/v1/chat` 与 `/api/review/enqueue`）、BLOCK requests=0、网关 requests=8、厂商 requests=8。
 
 离线自检（`python -m pytest tests/e2e -v`，SQLite）为 9 passed + 1 skipped，不是验收证据。

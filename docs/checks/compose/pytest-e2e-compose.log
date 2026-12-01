@@ -20,4 +20,4 @@ tests/e2e/test_flow4_zero_egress.py .
     _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 10 passed, 1 warning in 1.06s =========================
+======================== 10 passed, 1 warning in 1.19s =========================
