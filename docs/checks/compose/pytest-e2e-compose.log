@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.4, pluggy-1.7.0
+rootdir: /home/runner/work/clawhunt-2511-ops-assist-e2e/clawhunt-2511-ops-assist-e2e
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collected 10 items
+
+tests/e2e/test_control_detection.py .
+tests/e2e/test_control_egress_block.py .
+tests/e2e/test_db_backend.py BACKEND=PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+....
+tests/e2e/test_flow1_plan.py .
+tests/e2e/test_flow2_copy.py .
+tests/e2e/test_flow3_minutes.py .
+tests/e2e/test_flow4_zero_egress.py .
+
+=============================== warnings summary ===============================
+../../../../../opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/starlette/testclient.py:40
+  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 10 passed, 1 warning in 1.06s =========================

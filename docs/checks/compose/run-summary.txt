@@ -1,0 +1,8 @@
+pytest exit=0
+workflow_run_id=46589436148
+workflow_run_url=https://github.com/liaoyuqing/clawhunt-2511-ops-assist-e2e/actions/runs/46589436148
+commit=680fa3a3a860c40eaf657c791fdf8072860b9290
+docker_version=29.4.2
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=13f1be1732592706
+======================== 10 passed, 1 warning in 1.06s =========================

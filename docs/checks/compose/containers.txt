@@ -1,0 +1,6 @@
+gateway|clawhunt-2511-ops-assist-e2e-gateway-1|f830c551ccab|clawhunt-2511-ops-assist-e2e-gateway|running|healthy
+mock-vendor|clawhunt-2511-ops-assist-e2e-mock-vendor-1|7f92cd9faa4a|clawhunt-2511-ops-assist-e2e-mock-vendor|running|healthy
+ops-assist|clawhunt-2511-ops-assist-e2e-ops-assist-1|c6b7668434d3|clawhunt-2511-ops-assist-e2e-ops-assist|running|healthy
+postgres|clawhunt-2511-ops-assist-e2e-postgres-1|0657a58b6236|postgres:16|running|healthy
+redis|clawhunt-2511-ops-assist-e2e-redis-1|1a273d9a4e1a|redis:7|running|healthy
+review-queue|clawhunt-2511-ops-assist-e2e-review-queue-1|a40a8074fb55|clawhunt-2511-ops-assist-e2e-review-queue|running|healthy

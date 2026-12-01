@@ -1,0 +1,44 @@
+outbound request summary — per-container records (mounted from ./data)
+== ops-assist egress access log (/data/ops_egress_access.jsonl) ==
+requests=15
+  {"ts": 1796105971.5927627, "method": "POST", "url": "http://gateway:8100/v1/chat", "host": "gateway:8100", "path": "/v1/chat"}
+  {"ts": 1796105971.6167903, "method": "POST", "url": "http://review-queue:8102/api/review/enqueue", "host": "review-queue:8102", "path": "/api/review/enqueue"}
+  {"ts": 1796105971.742915, "method": "POST", "url": "http://gateway:8100/v1/chat", "host": "gateway:8100", "path": "/v1/chat"}
+  {"ts": 1796105971.760083, "method": "POST", "url": "http://review-queue:8102/api/review/enqueue", "host": "review-queue:8102", "path": "/api/review/enqueue"}
+  {"ts": 1796105971.7677999, "method": "POST", "url": "http://gateway:8100/v1/chat", "host": "gateway:8100", "path": "/v1/chat"}
+  {"ts": 1796105971.7839773, "method": "POST", "url": "http://review-queue:8102/api/review/enqueue", "host": "review-queue:8102", "path": "/api/review/enqueue"}
+  {"ts": 1796105971.7949185, "method": "POST", "url": "http://gateway:8100/v1/chat", "host": "gateway:8100", "path": "/v1/chat"}
+  {"ts": 1796105971.8105311, "method": "POST", "url": "http://review-queue:8102/api/review/enqueue", "host": "review-queue:8102", "path": "/api/review/enqueue"}
+  {"ts": 1796105971.817426, "method": "POST", "url": "http://gateway:8100/v1/chat", "host": "gateway:8100", "path": "/v1/chat"}
+  {"ts": 1796105971.8345451, "method": "POST", "url": "http://review-queue:8102/api/review/enqueue", "host": "review-queue:8102", "path": "/api/review/enqueue"}
+  {"ts": 1796105971.8690658, "method": "POST", "url": "http://gateway:8100/v1/chat", "host": "gateway:8100", "path": "/v1/chat"}
+  {"ts": 1796105971.8871727, "method": "POST", "url": "http://gateway:8100/v1/chat", "host": "gateway:8100", "path": "/v1/chat"}
+  {"ts": 1796105971.90653, "method": "POST", "url": "http://review-queue:8102/api/review/enqueue", "host": "review-queue:8102", "path": "/api/review/enqueue"}
+  {"ts": 1796105971.917209, "method": "POST", "url": "http://gateway:8100/v1/chat", "host": "gateway:8100", "path": "/v1/chat"}
+  {"ts": 1796105971.9348664, "method": "POST", "url": "http://review-queue:8102/api/review/enqueue", "host": "review-queue:8102", "path": "/api/review/enqueue"}
+
+== ops-assist egress BLOCK log (must be empty) (/data/ops_egress_block.log) ==
+requests=0
+
+== gateway egress log (gateway forwards to the model vendor; ops-assist never calls the vendor) (/data/gateway_egress.jsonl) ==
+requests=8
+  {"ts": 1796105971.6030304, "task": "plan"}
+  {"ts": 1796105971.750037, "task": "copy"}
+  {"ts": 1796105971.7748716, "task": "copy"}
+  {"ts": 1796105971.8013248, "task": "copy"}
+  {"ts": 1796105971.8254452, "task": "copy"}
+  {"ts": 1796105971.8755443, "task": "summarize"}
+  {"ts": 1796105971.8934174, "task": "retro"}
+  {"ts": 1796105971.9256527, "task": "plan"}
+
+== mock vendor received requests (/data/mock_vendor_requests.jsonl) ==
+requests=8
+  {"ts": 1796105971.6123505, "path": "/v1/chat/completions", "payload": {"model": "mock-1", "task": "plan", "messages": [{"role": "user", "content": "活动方案：季度会员交流活动\n面向会员企业的线下交流活动初稿"}]}}
+  {"ts": 1796105971.7572033, "path": "/v1/chat/completions", "payload": {"model": "mock-1", "task": "copy", "messages": [{"role": "user", "content": "渠道=wechat\n本月会员资源对接专场活动介绍"}]}}
+  {"ts": 1796105971.7816863, "path": "/v1/chat/completions", "payload": {"model": "mock-1", "task": "copy", "messages": [{"role": "user", "content": "渠道=website\n本月会员资源对接专场活动介绍"}]}}
+  {"ts": 1796105971.8080938, "path": "/v1/chat/completions", "payload": {"model": "mock-1", "task": "copy", "messages": [{"role": "user", "content": "渠道=sms\n本月会员资源对接专场活动介绍"}]}}
+  {"ts": 1796105971.832325, "path": "/v1/chat/completions", "payload": {"model": "mock-1", "task": "copy", "messages": [{"role": "user", "content": "渠道=email\n本月会员资源对接专场活动介绍"}]}}
+  {"ts": 1796105971.8824172, "path": "/v1/chat/completions", "payload": {"model": "mock-1", "task": "summarize", "messages": [{"role": "user", "content": "[public] 会议要点：表彰上季度业务成绩，确认下周活动排期。\n[public] 联系人手机 ⟦PHONE:1⟧，邮箱 ⟦EMAIL:1⟧。\n[internal] ⟦CONFIDENTIAL_SECTION⟧"}]}}
+  {"ts": 1796105971.9042623, "path": "/v1/chat/completions", "payload": {"model": "mock-1", "task": "retro", "messages": [{"role": "user", "content": "汇总稿（模拟厂商）：[public] 会议要点：表彰上季度业务成绩，确认下周活动排期。\n[public] 联系人手机 ⟦PHONE:1⟧，邮箱 ⟦EMAIL:1⟧。\n[internal] ⟦CONFIDENTIAL_SECTION⟧"}]}}
+  {"ts": 1796105971.932527, "path": "/v1/chat/completions", "payload": {"model": "mock-1", "task": "plan", "messages": [{"role": "user", "content": "活动方案：小测\n小测内容"}]}}
+

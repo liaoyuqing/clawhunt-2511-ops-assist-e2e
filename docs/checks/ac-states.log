@@ -1,11 +1,11 @@
-AC=AC1 | item=one-command-run | expected=bash scripts/e2e-stack.sh brings the compose stack up and runs the suite, exit 0 | actual=see docs/checks/compose/run-summary.txt (pytest exit code + PostgreSQL/Redis version lines) | evidence=docs/checks/compose/
+AC=AC1 | item=one-command-run | expected=bash scripts/e2e-stack.sh brings the compose stack up and runs the suite, exit 0 | actual=pytest exit=0; PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc 14.2.0, 64-bit; Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64; ==== 10 passed, 1 warning in 1.06s ==== | evidence=docs/checks/compose/run-summary.txt, docs/checks/compose/pytest-e2e-compose.log
+AC=AC1 | item=six-running-containers | expected=6 services each a separate container, State=running / Health=healthy | actual=gateway, mock-vendor, ops-assist, postgres, redis, review-queue all running+healthy | evidence=docs/checks/compose/containers.txt
 AC=AC2 | item=result-matrix-4-groups | expected=4 groups all PASS | actual=flow1 PASS; flow2 PASS; flow3 PASS; flow4 PASS | evidence=docs/checks/result-matrix.md
-AC=AC2 | item=total-tests | expected=>=4 passed | actual=6 passed (4 flows + 2 reverse controls) | evidence=docs/checks/pytest-e2e.log
-AC=AC3 | item=raw-phone-in-vendor-record | expected=not found | actual=not found (placeholder token present instead) | evidence=tests/e2e/test_flow3_minutes.py
-AC=AC3 | item=raw-email-in-vendor-record | expected=not found | actual=not found (placeholder token present instead) | evidence=tests/e2e/test_flow3_minutes.py
-AC=AC3 | item=confidential-paragraph-in-vendor-record | expected=not found | actual=not found (segment replaced by confidential token) | evidence=tests/e2e/test_flow3_minutes.py
+AC=AC2 | item=total-tests | expected=>=4 passed | actual=10 passed (4 flows + 2 reverse controls + 4 backend-evidence) | evidence=docs/checks/compose/pytest-e2e-compose.log
+AC=AC3 | item=raw-phone-in-vendor-record | expected=not found | actual=not found (mask token substituted instead) | evidence=tests/e2e/test_flow3_minutes.py, docs/checks/compose/egress-summary.txt
+AC=AC3 | item=raw-email-in-vendor-record | expected=not found | actual=not found (mask token substituted instead) | evidence=tests/e2e/test_flow3_minutes.py, docs/checks/compose/egress-summary.txt
+AC=AC3 | item=confidential-paragraph-in-vendor-record | expected=not found | actual=not found (segment replaced by confidential token) | evidence=tests/e2e/test_flow3_minutes.py, docs/checks/compose/egress-summary.txt
 AC=AC3 | item=draft-restores-phone-and-email | expected=present in internal draft | actual=present | evidence=tests/e2e/test_flow3_minutes.py
 AC=AC3 | item=reverse-control-detection | expected=raw PII detected when not redacted | actual=detected | evidence=tests/e2e/test_control_detection.py
-
 AC=AC4 | item=egress-allowlist-enforced | expected=unknown host and send path refused with block log | actual=both refused; block log has host_not_allowed and send_endpoint_forbidden | evidence=tests/e2e/test_control_egress_block.py
-AC=AC1 | item=offline-clean-clone-run | expected=clone + pip install + pytest exits 0 without external services | actual=PASS (all processes local, SQLite) | evidence=docs/checks/pytest-e2e.log
+AC=AC4 | item=container-egress-summary | expected=ops-assist only reaches gateway+review-queue; block log empty; no send endpoints | actual=ops-assist access requests=15 (gateway/v1/chat + review-queue/api/review/enqueue only); BLOCK requests=0; gateway requests=8; vendor requests=8 | evidence=docs/checks/compose/egress-summary.txt
